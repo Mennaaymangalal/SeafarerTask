@@ -1,0 +1,137 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <!-- Row 1 -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="emp" class="form-label">Employee</label>
+      <select id="emp" class="form-select" formControlName="EmpId">
+  <option [ngValue]="null" disabled>— Select employee —</option>
+  <option [ngValue]="1">John Doe</option>
+  <option [ngValue]="2">Jane Smith</option>
+  <option [ngValue]="3">Michael Johnson</option>
+</select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="nat" class="form-label">Nationality</label>
+      <input id="nat" type="text" class="form-control" formControlName="Nationality">
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="dob" class="form-label">Date of Birth</label>
+      <input id="dob" type="date" class="form-control" formControlName="BirthDate">
+    </div>
+    <div class="col-md-6">
+      <label for="age" class="form-label">Age</label>
+      <input id="age" type="number" class="form-control" formControlName="Age" >
+    </div>
+  </div>
+
+  <!-- Row 3 -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="birthPlace" class="form-label">Place of Birth</label>
+      <input id="birthPlace" type="text" class="form-control" formControlName="PlaceOfBirth">
+    </div>
+    <div class="col-md-6">
+      <label for="religion" class="form-label">Religion</label>
+      <input id="religion" type="text" class="form-control" formControlName="Religion">
+    </div>
+  </div>
+
+  <!-- Row 4 -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="marital" class="form-label">Marital Status</label>
+      <input id="marital" type="text" class="form-control" formControlName="MaritalStatus">
+    </div>
+    <div class="col-md-6">
+      <label for="spouse" class="form-label">Name Of Spouse</label>
+      <input id="spouse" type="text" class="form-control" formControlName="NameOfSpouse">
+    </div>
+  </div>
+
+  <!-- Row 5 -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="children" class="form-label">No. Of Children</label>
+      <input id="children" type="number" class="form-control" formControlName="NoOfChildren">
+    </div>
+    <div class="col-md-6">
+      <label for="weight" class="form-label">Body Weight (kg)</label>
+      <input id="weight" type="number" class="form-control" formControlName="BodyWeight">
+    </div>
+  </div>
+
+  <!-- Row 6 -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="height" class="form-label">Height (cm)</label>
+      <input id="height" type="number" class="form-control" formControlName="Height">
+    </div>
+    <div class="col-md-6">
+      <label for="airport" class="form-label">Nearest Airport</label>
+      <input id="airport" type="text" class="form-control" formControlName="NearestAirport">
+    </div>
+  </div>
+
+  <!-- Remarks -->
+  <div class="mb-3">
+    <label for="remarks" class="form-label">Remarks</label>
+    <input id="remarks" type="text" class="form-control" formControlName="Remarks">
+  </div>
+
+  <!-- Row 7 (Passport) -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="ppIssue" class="form-label">Passport Issue Date</label>
+      <input id="ppIssue" type="date" class="form-control" formControlName="PassPortIssueDate">
+    </div>
+    <div class="col-md-6">
+      <label for="ppExpiry" class="form-label">Passport Expiry Date</label>
+      <input id="ppExpiry" type="date" class="form-control" formControlName="IDExpiryDate">
+    </div>
+  </div>
+
+  <!-- Row 8 (Job + Sponsor) -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="jobName" class="form-label">Rank (Job Name)</label>
+      <input id="jobName" type="text" class="form-control" formControlName="JobName">
+    </div>
+    <div class="col-md-6">
+      <label for="sponsor" class="form-label">Visa Sponsor</label>
+      <select id="sponsor" class="form-select" formControlName="VisaSponsorId">
+        <option [ngValue]="null" disabled selected>Select sponsor…</option>
+        <option [value]="5">John Doe</option>
+        <option [value]="6">Jane Smith</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Row 9 (UAE ID / Visa) -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="uaeIdNo" class="form-label">VISA / UAE ID NO.</label>
+      <input id="uaeIdNo" type="text" class="form-control" formControlName="VisaUAEIdNO">
+    </div>
+    <div class="col-md-6">
+      <label for="uaeIssue" class="form-label">VISA / UAE ID ISSUE DATE</label>
+      <input id="uaeIssue" type="date" class="form-control" formControlName="VisaIssueDate">
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label for="uaeExpiry" class="form-label">VISA / UAE ID EXPIRY DATE</label>
+      <input id="uaeExpiry" type="date" class="form-control" formControlName="VisaExpiryDate">
+    </div>
+    <div class="col-md-6">
+      <label for="resNo" class="form-label">Residence Number</label>
+      <input id="resNo" type="text" class="form-control" formControlName="ResidenceNumber">
+    </div>
+  </div>
+
+</form>

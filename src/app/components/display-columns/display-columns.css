@@ -1,0 +1,11 @@
+.columns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: .5rem 1rem;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+@media (min-width: 992px) {
+  .columns-grid { grid-template-columns: repeat(3, minmax(220px, 1fr)); }
+}

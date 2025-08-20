@@ -1,0 +1,65 @@
+<!-- Trigger button -->
+<button 
+  type="button" 
+  class="btn btn-primary btn-sm fs-6 px-3 py-1" 
+  data-bs-toggle="modal" 
+  data-bs-target="#exampleModal">
+  <span class="fs-5 pe-2 text-center">+</span> Add Seafarer
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable " style="max-width: 95%;">
+    <div class="modal-content">
+
+      <!-- Modal header -->
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Seafarer</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+
+   
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <div class="row g-3">
+          
+          <!-- Sidebar (md and up) -->
+          
+           <aside class="col-md-3 d-none d-md-block">            
+            <nav class="position-sticky" style="top: 0;">
+              <div class="list-group" style="max-height: calc(100vh - 240px);">
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="personaldata" class="list-group-item list-group-item-action " >Personal Data</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="contactdata" class="list-group-item list-group-item-action" >Contact Data</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="offshoredata" class="list-group-item list-group-item-action" >Offshore Data</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="educationalqualifications" class="list-group-item list-group-item-action" >Educational Qualifications</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="certificate" class="list-group-item list-group-item-action" >Certificate</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="othertraining" class="list-group-item list-group-item-action" >STCW / Other Training</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="languagesknown" class="list-group-item list-group-item-action" >Languages Known</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="medicaldata" class="list-group-item list-group-item-action" >Health / Medical Data</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="payrolldetails" class="list-group-item list-group-item-action" >Payroll Details</a>
+                <a  routerLinkActive="text-primary bg-primary-subtle  fw-medium   rounded  px-3 py-2"  routerLink="references" class="list-group-item list-group-item-action" >References</a>
+              </div>
+            </nav>           
+          </aside>
+          
+         
+
+          <!-- Right side left empty for now -->
+          <div class="col-md-9 ">
+            <div class="outlet-wrapper">
+            <router-outlet #childOutlet></router-outlet>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Modal footer -->
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+  <button type="button" class="btn btn-primary"  (click)="saveFromModal()">Save Seafarer</button>
+</div>
+  </div>
+</div>

@@ -1,0 +1,108 @@
+<div >
+  <div
+    class="d-flex justify-content-between align-items-center mb-3 gap-2 flex-wrap"
+  >
+    <h2 class="fs-4 fw-semibold">Seafarers Roster</h2>
+  </div>
+
+  <div class="d-flex align-items-center gap-2 ms-auto mb-4">
+    <!-- child modal component -->
+     
+    <app-toggle-modal ></app-toggle-modal>
+   
+    
+    <!-- Filter -->
+    <input
+      class="form-control form-control-lg filter"
+      type="text"
+      placeholder="Filter seafarers…"
+      (keyup)="applyFilter($event)"
+    />
+
+    <!-- Display Columns modal trigger -->
+    <app-display-columns
+      [columns]="allColumns"
+      (columnsChange)="onColumnsChange($event)"
+    >
+    </app-display-columns>
+  </div>
+
+  <div class="shadow-sm bg-white rounded">
+    <div class="table-responsive">
+      <div class="highttable">
+        <table
+          mat-table
+          [dataSource]="dataSource"
+          matSort
+          class="mat-elevation-z8 w-100 bg-white"
+          [style.minWidth.px]="displayedColumns.length * 150"
+        >
+          <!-- Dynamic columns (skip 'actions') -->
+          <ng-container *ngFor="let column of allColumns; trackBy: trackByKey">
+            <ng-container
+              *ngIf="column.key !== 'actions'"
+              [matColumnDef]="column.key"
+            >
+              <th
+                class="p-3 bg-body-secondary text-body-secondary"
+                mat-header-cell
+                *matHeaderCellDef
+                mat-sort-header
+              >
+                {{ column.label }}
+              </th>
+
+              <td mat-cell *matCellDef="let row">
+                <ng-container *ngIf="column.key !== 'BirthDate'; else dateCell">
+                  {{ row[column.key] }}
+                </ng-container>
+                <ng-template #dateCell>
+                  {{ row.BirthDate | date : "yyyy-MM-dd" }}
+                </ng-template>
+              </td>
+            </ng-container>
+          </ng-container>
+
+          <!-- STATIC Actions column -->
+          <ng-container matColumnDef="actions">
+            <th
+              class="p-3 bg-body-secondary text-center text-body-secondary"
+              mat-header-cell
+              *matHeaderCellDef
+            >
+              Actions
+            </th>
+            <td mat-cell *matCellDef="let row" class="text-center actions-col">
+              <button
+                type="button"
+                class="btn btn-link p-0 me-3"
+                title="Edit"
+                aria-label="Edit seafarer"
+                (click)="onEdit(row)"
+              >
+                <i class="fa-regular fa-pen-to-square text-primary"></i>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-link p-0"
+                title="Delete"
+                aria-label="Delete seafarer"
+                (click)="onDelete(row)"
+              >
+                <i class="fa-regular fa-trash-can text-danger"></i>
+              </button>
+            </td>
+          </ng-container>
+
+          <!-- Rows -->
+          <tr
+            mat-header-row
+            *matHeaderRowDef="displayedColumns; sticky: true"
+          ></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
